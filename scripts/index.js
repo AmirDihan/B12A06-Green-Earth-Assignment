@@ -1,8 +1,9 @@
+const allPlantsUrl = "https://openapi.programming-hero.com/api/plants";
 let loadCategories = () => {
     let categoriesContainer = document.getElementById("catagories-container");
     categoriesContainer.innerHTML = "";
     const element = document.createElement('div');
-    element.innerHTML = `<p id="category-all" class="p-2 rounded-md hover:bg-[#14532D] hover:text-white">All Tress</p>`;
+    element.innerHTML = `<p id="all" class="category p-2 rounded-md hover:bg-[#14532D] hover:text-white">All Tress</p>`;
     categoriesContainer.appendChild(element);
     const url = "https://openapi.programming-hero.com/api/categories";
     fetch(url)
@@ -12,14 +13,13 @@ let loadCategories = () => {
             //console.log(typeof categories, Array.isArray(categories)); object true
             categories.forEach(category => {
                 const newElement = document.createElement('div');
-                newElement.innerHTML = `<p id="category-${category.id}" class="p-2 rounded-md hover:bg-[#14532D] hover:text-white">${category.category_name}</p>`
+                newElement.innerHTML = `<p id="${category.id}" class="category p-2 rounded-md hover:bg-[#14532D] hover:text-white">${category.category_name}</p>`
                 //console.log(element);
                 categoriesContainer.appendChild(newElement);
             })
         });
 }
-let loadAllPlants = () => {
-    const url = "https://openapi.programming-hero.com/api/plants";
+let loadPlants = (url,id) => {
     let cardContainer = document.getElementById("card-container");
     cardContainer.innerHTML = "";
     fetch(url)
@@ -38,7 +38,7 @@ let loadAllPlants = () => {
                             <h5 class="text-xl font-semibold">${plant.name}</h5>
                             <p>${plant.description}</p>
                             <div class="flex justify-between">
-                                <span class="category text-[#15803D] bg-[#DCFCE7] px-3 py-1 rounded-3xl">${plant.category}</span>
+                                <span class="category-title text-[#15803D] bg-[#DCFCE7] px-3 py-1 rounded-3xl">${plant.category}</span>
                                 <p class="text-xl font-medium">$${plant.price}</p>
                             </div>
                         </div>
@@ -46,8 +46,41 @@ let loadAllPlants = () => {
                     </div>
                     `
                 cardContainer.appendChild(card);
+                let categories = document.getElementsByClassName('category');
+                // console.log(typeof categories, Array.isArray(categories)); object false
+                //console.log(categories);
+                for(category of categories)
+                {
+                    // console.log(category);
+                    category.classList.remove('bg-[#15803D]','text-white');
+                }
+                //category.classList.add('bg-[#15803D]');
+                if(id==="all")
+                    categories[0].classList.add('bg-[#15803D]','text-white');
+                else
+                    categories[id].classList.add('bg-[#15803D]','text-white');
             })
         });
 };
+let loadIndividualCategory = (id) =>{
+    let categoryUrl = `https://openapi.programming-hero.com/api/category/${id}`;
+    loadPlants(categoryUrl,id);
+}
+
 loadCategories();
-loadAllPlants();
+loadPlants(allPlantsUrl,"all");
+
+let categoriesContainer = document.getElementById('catagories-container');
+categoriesContainer.addEventListener('click', (event) => {
+    //console.log(Number(event.target.id));
+    if(event.target.id === "all")
+    {
+        loadPlants(allPlantsUrl,"all");
+    }
+    else
+    {
+        loadIndividualCategory(Number(event.target.id));
+    }
+})
+
+
