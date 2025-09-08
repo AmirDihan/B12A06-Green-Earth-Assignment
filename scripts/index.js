@@ -1,6 +1,25 @@
 const allPlantsUrl = "https://openapi.programming-hero.com/api/plants";
 let cartTotalPrice = 0;
 const cartArray = [];
+
+const manageSpinner = (status) => {
+    if(status == true){
+        //console.log(true);
+        document.getElementById("spinner-container").classList.remove("hidden");
+        document.getElementById("card-container").classList.add("hidden");
+        // console.log(document.getElementById("spinner-container").classList);
+        // console.log(document.getElementById("card-container").classList);
+        // console.log("true");
+    }
+    else{
+        // console.log(false);
+        // console.log("false");
+        document.getElementById("card-container").classList.remove("hidden");
+        document.getElementById("spinner-container").classList.add("hidden");
+        // console.log(document.getElementById("spinner-container").classList);
+        // console.log(document.getElementById("card-container").classList);
+    }
+}
 let loadCategories = () => {
     const categoriesContainer = document.getElementById("catagories-container");
     categoriesContainer.innerHTML = "";
@@ -22,6 +41,7 @@ let loadCategories = () => {
         });
 }
 const loadPlants = (url, id) => {
+    manageSpinner(true);
     let cardContainer = document.getElementById("card-container");
     cardContainer.innerHTML = "";
     fetch(url)
@@ -32,7 +52,7 @@ const loadPlants = (url, id) => {
             plants.forEach(plant => {
                 const card = document.createElement('div');
                 card.innerHTML =
-                    `<div class="card space-y-4 p-4 bg-white shadow-md h-full">
+                    `<div class="card space-y-4 p-4 bg-white shadow-md ">
                         <div>
                             <img class="w-11/12 mx-auto h-[200px]" src="${plant.image}" alt="">
                         </div>
@@ -62,6 +82,7 @@ const loadPlants = (url, id) => {
                     categories[id].classList.add('bg-[#15803D]', 'text-white');
             })
         });
+        manageSpinner(false);
 };
 const loadIndividualCategory = (id) => {
     let categoryUrl = `https://openapi.programming-hero.com/api/category/${id}`;
@@ -107,7 +128,7 @@ const addToCart = (name, price) => {
     //console.log(name,price);
     cartTotalPrice += price;
     cartArray.push({ name: name, price: price });
-    appendToCart(cartArray);
+    appendToCartSection(cartArray);
 }
 const deleteFromCart = (name, price) => {
     // console.log(name,price);
@@ -118,10 +139,10 @@ const deleteFromCart = (name, price) => {
             break;
         }
     }
-    appendToCart(cartArray);
+    appendToCartSection(cartArray);
 }
 
-const appendToCart = (array) => {
+const appendToCartSection = (array) => {
     const yourCartContainer = document.getElementById("your-cart-container");
     //console.log(yourCartContainer);
     yourCartContainer.innerHTML = "";
