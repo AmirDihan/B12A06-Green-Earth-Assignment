@@ -1,7 +1,6 @@
 const allPlantsUrl = "https://openapi.programming-hero.com/api/plants";
 let cartTotalPrice = 0;
 const cartArray = [];
-
 const manageSpinner = (status) => {
     if(status == true){
         //console.log(true);

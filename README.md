@@ -1,22 +1,3 @@
-## WELCOME TO ( সহজ সরল সিম্পল ) ASSIGNMENT-006
-
-### 📅 Deadline For 60 marks: 9th September, 2025 (11:59 pm ⏱️)
-
-### 📅 Deadline For 50 marks : 13th September , 2025 (6:00 pm⏱️)
-
-### 📅 Deadline For 30 marks: Any time after 13the September , 2025 (6:01 pm⏱️).
-
----
-# Green Earth
-
-
-## Private Repository: https://classroom.github.com/a/nVZrg5R9 
-
-## Alternative Private Repository: https://classroom.github.com/a/KCGI14ST 
-
-## Alternative Private Repository: https://classroom.github.com/a/JMuIYqgK 
-
-
 ---
 🌴 API Endpoints
 ---
@@ -51,119 +32,17 @@ https://openapi.programming-hero.com/api/plant/1
 ```
 ---
 
-
-
-
-## ✅ Main Requirements 
-
-#### 1) Navbar
-
-- Website **logo/name** on the **left**  
-- **Menu items** in the **center** 
-- **Plant a Tree button** on the **right** 
-
-#### 2) Banner 
-- A **background image**  
-- A **title** and **subtitle**  
-- A **centered button**  
-
-#### 3) About Campaign
-- **Section heading**  
-- **Image on the left**, **text on the right**  
-
-#### 4) Our Impact Section 
-- Show **3 cards** with campaign **statistics**  
-
-#### 5) Plant a Tree Today Section & Footer
-- **Form**: Name, Email, Number of Trees  
-- **Footer** with copyright info 
-
-#### 6) Responsiveness 
-- Website must be **mobile responsive**  
-
----
-#### 7) Create a README file to answer the following question-
-
-
-#### 1) What is the difference between var, let, and const?
+#### 1) What is the difference between var, let, and const? 
+<br> Ans: var, let, and const are used to declare variables. They differ in scope, hoisting, and mutability. var is function-scoped and is hoisted to the top of its scope, which can lead to unexpected behaviors. It allows redeclaration and reassignment. let was introduced in ES6 and is block-scoped, meaning it is only accessible within the block it is defined in. It is hoisted too but not initialized, so using it before declaration throws a ReferenceError. let allows reassignment but not redeclaration in the same scope. const is also block-scoped and must be initialized at the time of declaration. Unlike let, const does not allow reassignment, making it ideal for defining constants.
 
 #### 2) What is the difference between map(), forEach(), and filter()? 
+<br> Ans: map(), forEach(), and filter() are array methods that iterate over elements, but each serves a different purpose. forEach() is used for executing a function on each array element without returning anything. It is purely for side effects. map() also runs a function on each element but returns a new array with the transformed values, leaving the original array unchanged. It's useful when someone wants to transform data. filter() also returns a new array, but only includes elements that pass a given condition. So while map() transforms every element, filter() selectively includes elements based on a condition. Importantly, neither map() nor filter() mutates the original array.
 
 #### 3) What are arrow functions in ES6?
+<br> Ans: Arrow functions are introduced in ES6. They provide a more concise syntax for writing function expressions. They use the => syntax and do not have their own this, arguments, or super. This makes them particularly useful in situations where someone wants to preserve the context of this, such as in callbacks or event handlers. For example, const add = (a, b) => a + b; is a simple arrow function that returns the sum of two numbers. They're often preferred for shorter functions due to their cleaner syntax and predictable behavior.
 
 #### 4) How does destructuring assignment work in ES6?
+<br> Ans: Destructuring assignment is a syntax in ES6 that allows us to unpack values from arrays or properties from objects into distinct variables. This leads to more concise and readable code. For example, we can extract values from an array like this: const [a, b] = [1, 2];, or from an object like this: const {name, age} = person;. It can also be used with function parameters and default values. Destructuring reduces the need to access object properties repeatedly and helps simplify function signatures when dealing with structured data.
 
 #### 5) Explain template literals in ES6. How are they different from string concatenation?
-
-## ⚙️ Functionalities 
-
-1) Category Loading 
-Load Tree Categories dynamically on the left side.
-
-2) Category Click → Tree Data 
-On clicking a category: load trees of that category.
-
-Display in a 3-column card layout.
-
-3) Card Contents 
- Each card includes:
-
-        - Image
-
-        -  Name
-
-        - Short description
-
-        - Category
-
-        - Price
-
-        - Add to Cart button
-
-4) Modal on Card Click 
-Clicking a tree name on a card opens a modal with full tree details.
-
-
-##  🧪 Challenges 
-
-
-    1) Add to Cart 
-    Clicking Add to Cart: - Adds the tree to Cart List
-                          - Shows tree name 
-
-    2) Total Calculation 
-    Calculate total price of trees in cart.
-
-    3) Remove from Cart 
-    Clicking ❌ removes tree and deducts price from total.
-
-    4) Loading Spinner
-    Show spinner while data is loading.
-
-    5) Active Button State 
-    Highlight active category button when selected.
-
-
-
-🧰 Technology Stack:
-        
-        HTML
-
-        CSS (Vanilla / Tailwind / DaisyUI)
-
-        JavaScript (Vanilla only, no frameworks)
-
-📌 Rules
-✅ At least 5 meaningful commits
-
-❌ No dummy text or Lorem Ipsum — must use relevant content
-
-
-
-
-
-## 🔗 Submission
-- **Live Link :** YOUR_DEPLOYED_URL_HERE  
-- **GitHub Private Repository:** YOUR_REPO_URL_HERE  
-
----
+<br> Ans: Template literals was introduced in ES6. It provides an easier and more readable way to create strings, especially when embedding variables or expressions. They use backticks (``) instead of quotes and allow interpolation using ${} syntax. For example: Hello, ${name}!. This is more readable and less error-prone compared to traditional string concatenation like "Hello, " + name + "!". Template literals also support multi-line strings without needing escape characters, making them more powerful and convenient for building complex or dynamic strings.
