@@ -2,7 +2,7 @@ const allPlantsUrl = "https://openapi.programming-hero.com/api/plants";
 let cartTotalPrice = 0;
 const cartArray = [];
 const manageSpinner = (status) => {
-    if(status == true){
+    if (status == true) {
         //console.log(true);
         document.getElementById("spinner-container").classList.remove("hidden");
         document.getElementById("card-container").classList.add("hidden");
@@ -10,7 +10,7 @@ const manageSpinner = (status) => {
         // console.log(document.getElementById("card-container").classList);
         // console.log("true");
     }
-    else{
+    else {
         // console.log(false);
         // console.log("false");
         document.getElementById("card-container").classList.remove("hidden");
@@ -81,26 +81,22 @@ const loadPlants = (url, id) => {
                     categories[id].classList.add('bg-[#15803D]', 'text-white');
             })
         });
-        manageSpinner(false);
+    manageSpinner(false);
 };
 const loadIndividualCategory = (id) => {
     let categoryUrl = `https://openapi.programming-hero.com/api/category/${id}`;
     loadPlants(categoryUrl, id);
 }
-
-loadCategories();
-loadPlants(allPlantsUrl, "all");
-
-const categoriesContainer = document.getElementById('catagories-container');
-categoriesContainer.addEventListener('click', (event) => {
-    //console.log(Number(event.target.id));
+const manageCategories = (event) => {
+    const categoriesContainer = document.getElementById('catagories-container');
+    //console.log(event.target.id);
     if (event.target.id === "all") {
         loadPlants(allPlantsUrl, "all");
     }
     else {
         loadIndividualCategory(Number(event.target.id));
     }
-})
+}
 const openModal = (id) => {
     const detailsUrl = `https://openapi.programming-hero.com/api/plant/${id}`;
     fetch(detailsUrl)
@@ -168,4 +164,5 @@ const appendToCartSection = (array) => {
         yourCartContainer.appendChild(cartPrice);
     }
 }
-
+loadCategories();
+loadPlants(allPlantsUrl, "all");
